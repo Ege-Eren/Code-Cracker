@@ -1,0 +1,17 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        GameManager gm = new GameManager(scanner);
+        boolean again = true;
+        while (again) {
+            gm.play();
+            System.out.print("Do you want to play again? (Y/N): ");
+            String ans = scanner.nextLine().trim().toUpperCase();
+            again = ans.startsWith("E");
+        }
+        System.out.println("Enter your guess (4 letters A-F)");
+        scanner.close();
+    }
+}
